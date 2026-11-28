@@ -28,7 +28,7 @@ pub fn cd(args:Vec<String>) -> i8 {
 }
 
 // Display the content of the current directory, d shows directories
-pub fn ls(args:Vec<String>) -> i8 {
+pub fn ls(_args:Vec<String>) -> i8 {
 
     // Get the entries of the current dir
     let entries = get_current_files();
@@ -69,7 +69,7 @@ pub fn get_current_files() -> Vec<String> {
     let mut result:Vec<String> = Vec::new();
 
     // Get current dir unc for unchecked
-    let mut current_dir_unc = env::current_dir(); 
+    let current_dir_unc = env::current_dir(); 
 
     // Check current dir
     if !current_dir_unc.is_ok() {
@@ -80,7 +80,7 @@ pub fn get_current_files() -> Vec<String> {
     let current_dir = current_dir_unc.unwrap();
 
     // Create an iterator on the current directory (unwraping current dir be cause checked above)
-    let mut iterator_unc = fs::read_dir(&current_dir); 
+    let iterator_unc = fs::read_dir(&current_dir); 
 
     if !iterator_unc.is_ok() {
         eprintln!("Couldn't find the entries for directory {}, you might not have the correct rights", current_dir.display());

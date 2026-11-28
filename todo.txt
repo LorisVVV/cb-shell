@@ -5,5 +5,4 @@
     - change the input
     - if multiple shows the first one and switch on each tab
     - if space put it in ''
-- pwd
 - history
